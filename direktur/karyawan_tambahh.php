@@ -81,7 +81,7 @@ $(document).ready(function() {
                             <div class="form-group">
                                 <label class="control-label col-sm-4">Nomer Induk Karyawan</label>
                                 <div class="col-sm-4">
-                                    <input type="number" name="npp" onBlur="checkNppAvailability()" class="form-control" value ="<?php echo date('y') ?>" placeholder="Nomer Induk Karyawan" required>
+                                    <input type="text" name="npp" id="npp" onBlur="checkNppAvailability()" class="form-control" value="" placeholder="Contoh: 26010195" minlength="4" required>
                                     <span id="user-availability-status" style="font-size:12px;"></span>
                                 </div>
                             </div>

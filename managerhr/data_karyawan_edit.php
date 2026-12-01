@@ -80,7 +80,7 @@ $(document).ready(function() {
 									<div class="form-group">
 										<label class="control-label col-sm-4">NPP Baru (Abaikan jika tidak diubah)</label>
 										<div class="col-sm-4">
-											<input type="text" name="npp" onBlur="checkNppAvailability()" class="form-control" placeholder="NPP Baru (Abaikan Jika Tidak Ada Perubahan!)">
+											<input type="text" name="npp" id="npp" onBlur="checkNppAvailability()" class="form-control" placeholder="NPP Baru (Abaikan Jika Tidak Ada Perubahan!)">
 											<span id="user-availability-status" style="font-size:12px;"></span>
 										</div>
 									</div>

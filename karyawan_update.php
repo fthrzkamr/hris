@@ -61,15 +61,21 @@
 			}
 		}
 
-		// Ambil hak_akses yang sudah ada dari database agar tidak berubah saat update
-		$q_akses = mysqli_query($conn, "SELECT hak_akses FROM employee WHERE npp='$npplama'");
+		// Ambil hak_akses dan password saat ini agar hak_akses terjaga dan password ikut tersinkron bila masih default/NPP lama/2 digit
+		$q_akses = mysqli_query($conn, "SELECT hak_akses, password FROM employee WHERE npp='$npplama'");
 		$r_akses = mysqli_fetch_assoc($q_akses);
 		$hak_akses = $r_akses ? $r_akses['hak_akses'] : 'Karyawan';
+		$curr_pass = $r_akses ? trim((string)$r_akses['password']) : '';
+		$password_sql = "";
+		if ($npp != $npplama && ($curr_pass === '' || $curr_pass === $npplama || (ctype_digit($curr_pass) && strlen($curr_pass) <= 2))) {
+			$npp_esc = mysqli_real_escape_string($conn, $npp);
+			$password_sql = ", password='$npp_esc'";
+		}
 
 		// Proses foto
 		if ($cekfoto != "") {
 			$foto = substr($_FILES["foto"]["name"], -5);
-			$newfoto = "foto" . $npplama . $foto;
+			$newfoto = "foto" . $npp . $foto;
 			move_uploaded_file($_FILES["foto"]["tmp_name"], "foto/" . $newfoto);
 			$foto_sql = ", foto_emp='$newfoto'";
 		} else {
@@ -117,6 +123,7 @@
 			gol_darah='$gol_darah',
 			nomor_kk='$nomor_kk',
 			status_karyawan='$status_karyawan'
+			$password_sql
 			$foto_sql
 			WHERE npp='$npplama'";
 

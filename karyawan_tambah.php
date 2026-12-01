@@ -128,9 +128,9 @@ $(document).ready(function() {
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-sm-4">Nomer Induk Karyawan</label>
+                                <label class="control-label col-sm-4">Nomer Induk Karyawan <span class="text-danger">*</span></label>
                                 <div class="col-sm-4">
-                                    <input type="number" name="npp" onBlur="checkNppAvailability()" class="form-control" value ="<?php echo date('y') ?>" placeholder="Nomer Induk Karyawan" >
+                                    <input type="text" name="npp" id="npp" onBlur="checkNppAvailability()" class="form-control" value="" placeholder="Contoh: 26010195" minlength="4" required>
                                     <span id="user-availability-status" style="font-size:12px;"></span>
                                 </div>
                             </div>
@@ -240,7 +240,7 @@ $(document).ready(function() {
                                                 $data = mysqli_query($conn,"select * from koordinator");
                                                 while($d = mysqli_fetch_array($data)){
                                                 ?>
-                                                <option value="<?php echo $d['id'] ?>"><?php echo $d['nama_koordinator'] ?></option>
+                                                <option value="<?php echo $d['id_koordinator'] ?>"><?php echo $d['nama_koordinator'] ?></option>
                                                 <?php
                                                 }
                                             ?>			
@@ -257,7 +257,7 @@ $(document).ready(function() {
                                                 $data = mysqli_query($conn,"select * from manager");
                                                 while($d = mysqli_fetch_array($data)){
                                                     ?>
-                                                    <option value="<?php echo $d['id'] ?>"><?php echo $d['nama_manager'] ?></option>
+                                                    <option value="<?php echo $d['id_manager'] ?>"><?php echo $d['nama_manager'] ?></option>
                                                     <?php
                                                 }
                                             ?>				
@@ -273,7 +273,7 @@ $(document).ready(function() {
                                                 $data = mysqli_query($conn,"select * from bagian");
                                                 while($d = mysqli_fetch_array($data)){
                                                     ?>
-                                                    <option value="<?php echo $d['id'] ?>"><?php echo $d['nama_bagian'] ?></option>
+                                                    <option value="<?php echo $d['id_bagian'] ?>"><?php echo $d['nama_bagian'] ?></option>
                                                     <?php
                                                 }
                                             ?>				

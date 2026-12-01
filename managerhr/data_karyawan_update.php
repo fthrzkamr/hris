@@ -62,10 +62,20 @@ if (isset($_POST['perbarui'])) {
         exit();
     }
 
+    // Sinkronkan password bila NPP berubah dan password masih mengikuti NPP lama / default 2 digit / kosong
+    $q_curr = mysqli_query($conn, "SELECT password FROM employee WHERE npp='$npplama' LIMIT 1");
+    $r_curr = $q_curr ? mysqli_fetch_assoc($q_curr) : null;
+    $curr_pass = $r_curr ? trim((string)$r_curr['password']) : '';
+    $password_sql = "";
+    if ($npp != $npplama && ($curr_pass === '' || $curr_pass === $npplama || (ctype_digit($curr_pass) && strlen($curr_pass) <= 2))) {
+        $npp_esc = mysqli_real_escape_string($conn, $npp);
+        $password_sql = ", password='$npp_esc'";
+    }
+
     // Proses foto
     if ($cekfoto != "") {
         $foto = substr($_FILES["foto"]["name"], -5);
-        $newfoto = "foto" . $npplama . $foto;
+        $newfoto = "foto" . $npp . $foto;
         // Make sure it saves to the correct root /foto folder or managerhr/foto folder. Let's see what root does: move_uploaded_file($_FILES["foto"]["tmp_name"], "foto/" . $newfoto);
         // Inside managerhr, "foto/" also exists (as a subfolder). So it works.
         move_uploaded_file($_FILES["foto"]["tmp_name"], "../foto/" . $newfoto);
@@ -114,7 +124,7 @@ if (isset($_POST['perbarui'])) {
         nomor_emrg_kd='$nomor_emrg_kd', 
         gol_darah='$gol_darah', 
         nomor_kk='$nomor_kk', 
-        status_karyawan='$status_karyawan' $foto_sql 
+        status_karyawan='$status_karyawan' $password_sql $foto_sql 
         WHERE npp='$npplama'";
     
     $ress = mysqli_query($conn, $sql);
