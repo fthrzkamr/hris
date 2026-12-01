@@ -3,6 +3,7 @@
 		
 <?php
 include("sess_check.php");
+ensureEmployeeContractColumns($conn);
 include("dist/function/format_tanggal.php");
 if($_GET) {
 	$kode = $_GET['code'];
@@ -93,6 +94,29 @@ else {
 		<td colspan="3">&nbsp;</td>
 	</tr>
 	<tr>
+		<td width="20%"><b>Tanggal Masuk Karyawan</b></td>
+		<td width="2%"><b>:</b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_masuk_karyawan'] ?? '');?></b></td>
+	</tr>
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+		<td width="20%"><b>Tanggal Mulai Kontrak</b></td>
+		<td width="2%"><b>:</b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_mulai_kontrak'] ?? '');?></b></td>
+	</tr>
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+		<td width="20%"><b>Tanggal Akhir Kontrak</b></td>
+		<td width="2%"><b>:</b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_akhir_kontrak'] ?? '');?></b></td>
+	</tr>
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>	<tr>
 		<td width="20%"><b>Aktif</b></td>
 		<td width="2%"><b>:</b></td>
 		<td width="78%"><b><?php echo $result['aktif'];?></b></td>
