@@ -1,5 +1,6 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 	
 	// deskripsi halaman
 	$pagedesc = "Data Karyawan";
@@ -39,6 +40,8 @@
 											<th width="5%">Cabang</th>
 											<th width="5%">Sisa Cuti</th>
 											<th width="10%">Status Karyawan</th>
+											<th width="10%">Mulai Kontrak</th>
+											<th width="10%">Akhir Kontrak</th>
 											<th width="10%">Opsi</th>
 										</tr>
 									</thead>
@@ -55,6 +58,8 @@
 												echo '<td class="text-center">'. $data['cabang'] .'</td>';
 												echo '<td class="text-center">'.  $data['jml_cuti'] .'</td>';
 												echo '<td class="text-center">'. $data['aktif'] .'</td>';
+												echo '<td class="text-center">'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
+												echo '<td class="text-center">'. formatContractDate($data['tanggal_akhir_kontrak'] ?? '') .'</td>';
 												echo '<td class="text-center">
 													  <a href="#myModal" data-toggle="modal" data-load-code="'.$data['npp'].'" data-remote-target="#myModal .modal-body" class="btn btn-primary btn-xs">Detail</a>
 													  <a href="karyawan_editt.php?npp='. $data['npp'] .'" class="btn btn-warning btn-xs">Edit</a>';?>
@@ -90,7 +95,7 @@
 			"responsive": true,
 			"processing": true,
 			"columnDefs": [
-				{ "orderable": false, "targets": [6] }
+				{ "orderable": false, "targets": [8] }
 			]
 		});
 		

@@ -1,5 +1,6 @@
 <?php
     include("sess_check.php");
+    ensureEmployeeContractColumns($conn);
 
     $id             = $sess_admid;
     $npp            = $_POST['npp'];
@@ -20,6 +21,8 @@
     $pendidikan     = $_POST['pendidikan_terakhir'];
     $namainstitusi  = $_POST['nama_institusi'];
     $tglmasuk       = $_POST['tanggal_masuk_karyawan'];
+    $tgl_mulai_kontrak = sqlNullableDate($conn, $_POST['tanggal_mulai_kontrak'] ?? '');
+    $tgl_akhir_kontrak = sqlNullableDate($conn, $_POST['tanggal_akhir_kontrak'] ?? '');
     $norekmandiri   = $_POST['norek_mandiri'];
     $jabatan        = $_POST['jabatan'];
     $statusptkp     = $_POST['status_ptkp'];
@@ -38,12 +41,12 @@
 
     $sql = "INSERT INTO employee(
         npp, nama_emp, jk_emp, telp_emp, alamat, hak_akses, jml_cuti, password, foto_emp,
-        nomor_ktp, kota_lahir, alamat_tinggal_sekarang, tanggal_lahir, pendidikan_terakhir, nama_institusi, tanggal_masuk_karyawan, norek_mandiri,
+        nomor_ktp, kota_lahir, alamat_tinggal_sekarang, tanggal_lahir, pendidikan_terakhir, nama_institusi, tanggal_masuk_karyawan, tanggal_mulai_kontrak, tanggal_akhir_kontrak, norek_mandiri,
         jabatan, status_ptkp, jurusan, nomor_npwp, bpjs_kesehatan, nomor_bpjs_ktr, nama_bank, agama,
         nomor_emrg_pr, nomor_emrg_kd, gol_darah, nomor_kk, status_karyawan, cabang
     ) VALUES (
         '$npp', '$nama', '$jk', '$telp', '$alamat', '$hak_akses', '$jml', '$npp', '$newfoto',
-        '$nomorktp', '$kotalahir', '$alamattinggal', '$tgllahir', '$pendidikan', '$namainstitusi', '$tglmasuk', '$norekmandiri',
+        '$nomorktp', '$kotalahir', '$alamattinggal', '$tgllahir', '$pendidikan', '$namainstitusi', '$tglmasuk', $tgl_mulai_kontrak, $tgl_akhir_kontrak, '$norekmandiri',
         '$jabatan', '$statusptkp', '$jurusan', '$nomornpwp', '$bpjs_kesehatan', '$nomor_bpjs_ktr', '$nama_bank', '$agama',
         '$nomor_emrg_pr', '$nomor_emrg_kd', '$gol_darah', '$nomor_kk', '$status_karyawan','$cabang'
     )";

@@ -219,4 +219,51 @@ function auto_generate_biaya_luar_kota($conn, $perjalanan_id) {
     return true;
 }
 }
+
+if (!function_exists('ensureEmployeeContractColumns')) {
+    /**
+     * Ensure contract start/end date columns exist on employee table.
+     */
+    function ensureEmployeeContractColumns($conn) {
+        static $checked = false;
+        if ($checked || !$conn) {
+            return;
+        }
+        $checked = true;
+        $hasStart = mysqli_query($conn, "SHOW COLUMNS FROM employee LIKE 'tanggal_mulai_kontrak'");
+        if ($hasStart && mysqli_num_rows($hasStart) === 0) {
+            @mysqli_query($conn, "ALTER TABLE employee ADD COLUMN tanggal_mulai_kontrak DATE NULL DEFAULT NULL AFTER tanggal_masuk_karyawan");
+        }
+        $hasEnd = mysqli_query($conn, "SHOW COLUMNS FROM employee LIKE 'tanggal_akhir_kontrak'");
+        if ($hasEnd && mysqli_num_rows($hasEnd) === 0) {
+            @mysqli_query($conn, "ALTER TABLE employee ADD COLUMN tanggal_akhir_kontrak DATE NULL DEFAULT NULL AFTER tanggal_mulai_kontrak");
+        }
+    }
+}
+
+if (!function_exists('formatContractDate')) {
+    /**
+     * Format YYYY-MM-DD date to dd-mm-YYYY or '-' when empty/zero.
+     */
+    function formatContractDate($date) {
+        if (empty($date) || $date === '0000-00-00') {
+            return '-';
+        }
+        $ts = strtotime($date);
+        return $ts ? date('d-m-Y', $ts) : '-';
+    }
+}
+
+if (!function_exists('sqlNullableDate')) {
+    /**
+     * Normalize optional date POST value to quoted SQL date string or NULL.
+     */
+    function sqlNullableDate($conn, $val) {
+        $val = trim((string)$val);
+        if ($val === '' || $val === '0000-00-00') {
+            return 'NULL';
+        }
+        return "'" . mysqli_real_escape_string($conn, $val) . "'";
+    }
+}
 ?>

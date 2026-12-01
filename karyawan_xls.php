@@ -1,5 +1,6 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 
     header("Content-Type: application/force-download");
 	header("Cache-Control: no-cache, must-revalidate");
@@ -11,9 +12,9 @@
 
 $sql = "SELECT 
             B.nama_bagian,
-            B.id,
-            C.id AS koordinator_id,
-            D.id AS manager_id,
+            B.id_bagian,
+            C.id_koordinator AS koordinator_id,
+            D.id_manager AS manager_id,
             A.npp,
             A.nama_emp, 
             A.telp_emp, 
@@ -29,8 +30,9 @@ $sql = "SELECT
             A.pendidikan_terakhir,
             A.nama_institusi,
             A.tanggal_masuk_karyawan,
+            A.tanggal_mulai_kontrak,
+            A.tanggal_akhir_kontrak,
             A.norek_mandiri,
-            A.status_karyawan,
             A.nama_pasangan,
             A.pekerjaan,
             A.agama,
@@ -49,13 +51,12 @@ $sql = "SELECT
             A.nama_bank,
             A.cabang,
             A.nomor_bpjs_ktr,
-            A.status_karyawan,
             C.nama_koordinator,
             D.nama_manager
         FROM employee AS A 
-        LEFT JOIN bagian AS B ON A.nama_bagian = B.id 
-        LEFT JOIN koordinator AS C ON A.nama_koordinator = C.id 
-        LEFT JOIN manager AS D ON A.nama_manager = D.id 
+        LEFT JOIN bagian AS B ON A.nama_bagian = B.id_bagian 
+        LEFT JOIN koordinator AS C ON A.nama_koordinator = C.id_koordinator 
+        LEFT JOIN manager AS D ON A.nama_manager = D.id_manager 
         ORDER BY A.nama_emp ASC";
 
 	$query = mysqli_query($conn,$sql);
@@ -133,10 +134,12 @@ $sql = "SELECT
                         <th>Nomor Rekening</th>
                         <th>Nama Bank</th>
                         <th>Jumlah Cuti</th>
-                        <th> Nomor NPWP</th>
+                        <th>Nomor NPWP</th>
                         <th>Nomor BPJS Kesehatan</th>
                         <th>Nomor BPSJS Ketenagaan Kerjaan</th>
                         <th>Tanggal Masuk Karyawan</th>
+                        <th>Tanggal Mulai Kontrak</th>
+                        <th>Tanggal Akhir Kontrak</th>
 					</tr>
 				</thead>
 				<tbody >
@@ -178,7 +181,9 @@ echo '<td>'. $data['nomor_emrg_pr'] .'</td>';
 						   echo '<td>'. $data['nomor_npwp'] .'</td>';
 						   echo '<td>'. $data['nomor_bpjs_ktr'] .'</td>';
 						   echo '<td>'. $data['bpjs_kesehatan'] .'</td>';
-							echo '<td>'. $data['tanggal_masuk_karyawan'] .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_masuk_karyawan'] ?? '') .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_akhir_kontrak'] ?? '') .'</td>';
 							echo '</tr>';
 							$i++;
 						}

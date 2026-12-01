@@ -211,6 +211,18 @@
 												<td><?php echo $data['cabang'] ?></td>
 											</tr>
 											<tr>
+												<td><strong>Tanggal Masuk Karyawan</strong></td>
+												<td><?php echo formatContractDate($data['tanggal_masuk_karyawan'] ?? ''); ?></td>
+											</tr>
+											<tr>
+												<td><strong>Tanggal Mulai Kontrak</strong></td>
+												<td><?php echo formatContractDate($data['tanggal_mulai_kontrak'] ?? ''); ?></td>
+											</tr>
+											<tr>
+												<td><strong>Tanggal Akhir Kontrak</strong></td>
+												<td><?php echo formatContractDate($data['tanggal_akhir_kontrak'] ?? ''); ?></td>
+											</tr>
+											<tr>
 												<td><strong>Bagian/Departemen</strong></td>
 												<td>
 													<?php 

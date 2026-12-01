@@ -1,5 +1,6 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 	
 	if (isset($_POST['perbarui'])) {
 		$npplama					= $_POST['npplama'];
@@ -17,6 +18,8 @@
 		$pendidikan					= $_POST['pendidikan_terakhir'];
 		$institusi					= $_POST['nama_institusi'];
 		$tanggalmasuk				= $_POST['tanggal_masuk_karyawan'];
+		$tanggal_mulai_kontrak		= sqlNullableDate($conn, $_POST['tanggal_mulai_kontrak'] ?? '');
+		$tanggal_akhir_kontrak		= sqlNullableDate($conn, $_POST['tanggal_akhir_kontrak'] ?? '');
 		$norek						= $_POST['norek_mandiri'];
 		$aktif						= $_POST['aktif'];
 		$cabang						= $_POST['cabang'];
@@ -88,6 +91,8 @@
 			pendidikan_terakhir='$pendidikan',
 			nama_institusi='$institusi',
 			tanggal_masuk_karyawan='$tanggalmasuk',
+			tanggal_mulai_kontrak=$tanggal_mulai_kontrak,
+			tanggal_akhir_kontrak=$tanggal_akhir_kontrak,
 			norek_mandiri='$norek',
 			aktif='$aktif',
 			cabang='$cabang',

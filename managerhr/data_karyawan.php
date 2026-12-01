@@ -1,5 +1,6 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 	
 	// deskripsi halaman
 	$pagedesc = "Data Karyawan";
@@ -7,6 +8,25 @@
 	include("dist/function/format_tanggal.php");
 	include("dist/function/format_rupiah.php");
 ?>
+<style>
+	#tabel-data {
+		width: 100% !important;
+		font-size: 12px;
+	}
+	#tabel-data th, #tabel-data td {
+		padding: 6px 5px !important;
+		vertical-align: middle !important;
+	}
+	#tabel-data th {
+		font-size: 11px;
+		text-align: center;
+		white-space: nowrap;
+	}
+	.table-responsive {
+		border: none !important;
+		overflow-x: auto;
+	}
+</style>
 <!-- top of file -->
 		<!-- Page Content -->
 		<div id="page-wrapper">
@@ -26,28 +46,30 @@
 						<div class="panel panel-default">
 							<div class="panel-heading">
 								<a href="data_karyawan_tambah.php" class="btn btn-success">Tambah Karyawan</a>
-								<a href="karyawan_cetak.php" class="btn btn-danger">.Pdf</a>
-								<a href="karyawan_xls.php" class="btn btn-success">.Xls</a>
+								<a href="data_karyawan_cetak.php" class="btn btn-danger">.Pdf</a>
+								<a href="data_karyawan_xls.php" class="btn btn-success">.Xls</a>
 							</div>
 							<div class="panel-body">
 								<table class="table table-striped table-bordered table-hover" id="tabel-data">
 									<thead>
 										<tr>
 											<th width="1%">No</th>
-											<th width="10%">Nomer Induk Karyawan</th>
-											<th width="10%">Nama Karyawan</th>
-											<th width="5%">Telepon</th>
-											<th width="10%">Bagian</th>
-											<th width="10%">Koordinator</th>
-											<th width="5%">Sisa Cuti</th>
-											<th width="10%">Status Karyawan</th>
-											<th width="10%">Opsi</th>
+											<th>NIK</th>
+											<th>Nama Karyawan</th>
+											<th>Telepon</th>
+											<th>Bagian</th>
+											<th>Koordinator</th>
+											<th>Sisa Cuti</th>
+											<th>Status Karyawan</th>
+											<th>Mulai Kontrak</th>
+											<th>Akhir Kontrak</th>
+											<th>Opsi</th>
 										</tr>
 									</thead>
 									<tbody>
 										<?php
 											$i = 1;
-											$sql = "SELECT B.nama_bagian,B.id_bagian, C.nama_koordinator, A.npp,A.nama_emp, A.telp_emp, A.jml_cuti,A.aktif, A.status_karyawan  
+											$sql = "SELECT B.nama_bagian,B.id_bagian, C.nama_koordinator, A.npp,A.nama_emp, A.telp_emp, A.jml_cuti,A.aktif, A.status_karyawan, A.tanggal_mulai_kontrak, A.tanggal_akhir_kontrak  
                                                     FROM employee AS A 
                                                     LEFT JOIN bagian AS B ON A.nama_bagian = B.id_bagian 
                                                     LEFT JOIN koordinator AS C ON A.nama_koordinator = C.id_koordinator
@@ -57,13 +79,15 @@
 												echo '<tr>';
 												echo '<td class="text-center">'. $i .'</td>';
 												echo '<td class="text-center">'. $data['npp'] .'</td>';
-												echo '<td class="text-center">'. $data['nama_emp'] .'</td>';
-												echo '<td class="text-center">'. $data['telp_emp'] .'</td>';
-												echo '<td class="text-center">'. $data['nama_bagian'] .'</td>';
-												echo '<td class="text-center">'. $data['nama_koordinator'] .'</td>';
+												echo '<td>'. htmlspecialchars($data['nama_emp']) .'</td>';
+												echo '<td class="text-center">'. htmlspecialchars($data['telp_emp']) .'</td>';
+												echo '<td class="text-center">'. htmlspecialchars($data['nama_bagian'] ?? '-') .'</td>';
+												echo '<td class="text-center">'. htmlspecialchars($data['nama_koordinator'] ?? '-') .'</td>';
 												echo '<td class="text-center">'. $data['jml_cuti'] .'</td>';
                                                 echo '<td class="text-center">'. $data['aktif'] . ' - ' . $data['status_karyawan'] . '</td>';
-												echo '<td class="text-center">
+												echo '<td class="text-center" style="white-space:nowrap;">'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
+												echo '<td class="text-center" style="white-space:nowrap;">'. formatContractDate($data['tanggal_akhir_kontrak'] ?? '') .'</td>';
+												echo '<td class="text-center" style="white-space:nowrap;">
 													  <a href="#myModal" data-toggle="modal" data-load-code="'.$data['npp'].'" data-remote-target="#myModal .modal-body" class="btn btn-primary btn-xs">Detail</a>
 													  <a href="data_karyawan_edit.php?npp='. $data['npp'] .'" class="btn btn-warning btn-xs">Edit</a>
 													  <a href="data_karyawan_hapus.php?id='. $data['npp'].'" onclick="return confirm(\'Apakah anda yakin akan menghapus '. $data['nama_emp'] .'?\');" class="btn btn-danger btn-xs">Hapus</a>
@@ -97,7 +121,7 @@
 			"responsive": true,
 			"processing": true,
 			"columnDefs": [
-				{ "orderable": false, "targets": [8] }
+				{ "orderable": false, "targets": [10] }
 			]
 		});
 		

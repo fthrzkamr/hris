@@ -1,5 +1,6 @@
 <?php
 include("sess_check.php");
+ensureEmployeeContractColumns($conn);
 
 if(isset($_GET['npp'])) {
     $sql = "SELECT * FROM employee WHERE npp='". $_GET['npp'] ."'";
@@ -79,6 +80,18 @@ function hitungTotalGaji() {
                                 <label class="control-label col-sm-3">Tanggal Masuk <span class="text-danger">*</span></label>
                                 <div class="col-sm-4">
                                     <input type="date" name="tanggal_masuk_karyawan" class="form-control" value="<?php echo $data['tanggal_masuk_karyawan'] ?>" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-sm-3">Tanggal Mulai Kontrak</label>
+                                <div class="col-sm-4">
+                                    <input type="date" name="tanggal_mulai_kontrak" class="form-control" value="<?php echo (!empty($data['tanggal_mulai_kontrak']) && $data['tanggal_mulai_kontrak'] !== '0000-00-00') ? htmlspecialchars($data['tanggal_mulai_kontrak']) : ''; ?>">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-sm-3">Tanggal Akhir Kontrak</label>
+                                <div class="col-sm-4">
+                                    <input type="date" name="tanggal_akhir_kontrak" class="form-control" value="<?php echo (!empty($data['tanggal_akhir_kontrak']) && $data['tanggal_akhir_kontrak'] !== '0000-00-00') ? htmlspecialchars($data['tanggal_akhir_kontrak']) : ''; ?>">
                                 </div>
                             </div>
                             <div class="form-group">

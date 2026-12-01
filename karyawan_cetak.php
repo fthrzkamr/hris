@@ -1,10 +1,15 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 
 	include("dist/function/format_tanggal.php");
 	include("dist/function/format_rupiah.php");
 
-	$sql = "SELECT employee.* FROM  employee WHERE employee.npp";
+	$sql = "SELECT A.*, B.nama_bagian, C.nama_koordinator, D.nama_manager FROM employee AS A
+            LEFT JOIN bagian AS B ON A.nama_bagian = B.id_bagian
+            LEFT JOIN koordinator AS C ON A.nama_koordinator = C.id_koordinator
+            LEFT JOIN manager AS D ON A.nama_manager = D.id_manager
+            ORDER BY A.nama_emp ASC";
 	$query = mysqli_query($conn,$sql);
 	// deskripsi halaman
 	$pagedesc = "Laporan Data Karyawan ";
@@ -57,7 +62,9 @@
 						<th>No</th>
 						<th>ID Karyawan</th>
 						<th>Nama Karyawan</th>
-						<th>Tanggal Masuk Kayawan</th>
+						<th>Tanggal Masuk Karyawan</th>
+						<th>Tanggal Mulai Kontrak</th>
+						<th>Tanggal Akhir Kontrak</th>
 						<th>Tanggal Lahir</th>
 						<th>Nomor KTP</th>
 						<th>Alamat KTP</th>
@@ -89,7 +96,9 @@
 							echo '<td class="text-center">'. $i .'</td>';
 							echo '<td>'. $data['npp'] .'</td>';
 							echo '<td>'. $data['nama_emp'] .'</td>';
-							echo '<td>'. $data['tanggal_masuk_karyawan'] .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_masuk_karyawan'] ?? '') .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
+							echo '<td>'. formatContractDate($data['tanggal_akhir_kontrak'] ?? '') .'</td>';
 							echo '<td>'. $data['tanggal_lahir'] .'</td>';
 							echo '<td>'. $data['nomor_ktp'] .'</td>';
 							echo '<td>'. $data['alamat'] .'</td>';

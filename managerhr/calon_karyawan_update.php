@@ -1,9 +1,12 @@
 <?php
 include("sess_check.php");
+ensureEmployeeContractColumns($conn);
 
 if(isset($_POST['update'])) {
     $npp = mysqli_real_escape_string($conn, $_POST['npp']);
     $tanggal_masuk_karyawan = mysqli_real_escape_string($conn, $_POST['tanggal_masuk_karyawan']);
+    $tanggal_mulai_kontrak = sqlNullableDate($conn, $_POST['tanggal_mulai_kontrak'] ?? '');
+    $tanggal_akhir_kontrak = sqlNullableDate($conn, $_POST['tanggal_akhir_kontrak'] ?? '');
     $status_karyawan = mysqli_real_escape_string($conn, $_POST['status_karyawan']);
     $aktif = mysqli_real_escape_string($conn, $_POST['aktif']);
     $jabatan = mysqli_real_escape_string($conn, $_POST['jabatan']);
@@ -30,6 +33,8 @@ if(isset($_POST['update'])) {
     
     $sql = "UPDATE employee SET 
         tanggal_masuk_karyawan = '$tanggal_masuk_karyawan',
+        tanggal_mulai_kontrak = $tanggal_mulai_kontrak,
+        tanggal_akhir_kontrak = $tanggal_akhir_kontrak,
         status_karyawan = '$status_karyawan',
         aktif = '$aktif',
         jabatan = '$jabatan',

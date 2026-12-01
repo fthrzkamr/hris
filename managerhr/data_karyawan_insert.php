@@ -1,5 +1,6 @@
 <?php
 	include("sess_check.php");
+	ensureEmployeeContractColumns($conn);
 
 		$id				= $sess_mngid;
 		$npp			= $_POST['npp'];
@@ -22,6 +23,8 @@
 		$pendidikan						= $_POST['pendidikan_terakhir'];
 		$namainstitusi					= $_POST['nama_institusi'];
 		$tglmasuk						= $_POST['tanggal_masuk_karyawan'];
+		$tgl_mulai_kontrak				= sqlNullableDate($conn, $_POST['tanggal_mulai_kontrak'] ?? '');
+		$tgl_akhir_kontrak				= sqlNullableDate($conn, $_POST['tanggal_akhir_kontrak'] ?? '');
 		$status							= $_POST['status_bpjs'];
 		$asuransilain					= $_POST['asuransi_lain'];
 		$norekmandiri					= $_POST['norek_mandiri'];
@@ -44,8 +47,8 @@
 		$resscek = mysqli_query($conn, $sqlcek);
 		$rowscek = mysqli_num_rows($resscek);
 		if($rowscek<1){
-			$sql="INSERT INTO employee(npp,nama_emp,jk_emp,telp_emp,divisi,jabatan,alamat,hak_akses,jml_cuti,password,foto_emp,nomor_ktp,kota_lahir,alamat_tinggal_sekarang,tanggal_lahir,pendidikan_terakhir,nama_institusi,tanggal_masuk_karyawan,status_bpjs,asuransi_lain,norek_mandiri,active,id_adm,no_tlp_emergency,status_alamat,cabang,nama_panggilan,nama_pasangan_kawin,tgl_lahir_pasangan,kontak_emergensi,hubungan)
-				VALUES('$npp','$nama','$jk','$telp','$divisi','$jabatan','$alamat','$akses','$jml','$npp','$newfoto','$nomorktp','$kotalahir','$alamattinggal','$tgllahir','$pendidikan','$namainstitusi','$tglmasuk','$status','$asuransilain','$norekmandiri','$aktif','$id','$no_tlp_emergency','$status_alamat','$cabang','$nama_panggilan','$nama_pasangan_kawin','$tgl_pasangan_kawin','$kontak_emergensi','$hubungan')";
+			$sql="INSERT INTO employee(npp,nama_emp,jk_emp,telp_emp,divisi,jabatan,alamat,hak_akses,jml_cuti,password,foto_emp,nomor_ktp,kota_lahir,alamat_tinggal_sekarang,tanggal_lahir,pendidikan_terakhir,nama_institusi,tanggal_masuk_karyawan,tanggal_mulai_kontrak,tanggal_akhir_kontrak,status_bpjs,asuransi_lain,norek_mandiri,active,id_adm,no_tlp_emergency,status_alamat,cabang,nama_panggilan,nama_pasangan_kawin,tgl_lahir_pasangan,kontak_emergensi,hubungan)
+				VALUES('$npp','$nama','$jk','$telp','$divisi','$jabatan','$alamat','$akses','$jml','$npp','$newfoto','$nomorktp','$kotalahir','$alamattinggal','$tgllahir','$pendidikan','$namainstitusi','$tglmasuk',$tgl_mulai_kontrak,$tgl_akhir_kontrak,'$status','$asuransilain','$norekmandiri','$aktif','$id','$no_tlp_emergency','$status_alamat','$cabang','$nama_panggilan','$nama_pasangan_kawin','$tgl_pasangan_kawin','$kontak_emergensi','$hubungan')";
 			$ress = mysqli_query($conn, $sql);
 			if($ress){
 				move_uploaded_file($_FILES["foto"]["tmp_name"],"../foto/".$newfoto);

@@ -95,7 +95,23 @@ else {
 	<tr>
 		<td width="20%"><b>Tanggal Masuk karyawan</b></td>
 		<td width="2%"><b>:</b></td>
-		<td width="78%"><b><?php echo $result['tanggal_masuk_karyawan'];?></b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_masuk_karyawan'] ?? '');?></b></td>
+	</tr>
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+		<td width="20%"><b>Tanggal Mulai Kontrak</b></td>
+		<td width="2%"><b>:</b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_mulai_kontrak'] ?? '');?></b></td>
+	</tr>
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+		<td width="20%"><b>Tanggal Akhir Kontrak</b></td>
+		<td width="2%"><b>:</b></td>
+		<td width="78%"><b><?php echo formatContractDate($result['tanggal_akhir_kontrak'] ?? '');?></b></td>
 	</tr>
 	<tr>
 		<td colspan="3">&nbsp;</td>

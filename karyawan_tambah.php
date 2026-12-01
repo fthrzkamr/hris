@@ -110,6 +110,18 @@ $(document).ready(function() {
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label class="control-label col-sm-4">Tanggal Mulai Kontrak</label>
+                                <div class="col-sm-4">
+                                    <input type="date" name="tanggal_mulai_kontrak" class="form-control" >
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">Tanggal Akhir Kontrak</label>
+                                <div class="col-sm-4">
+                                    <input type="date" name="tanggal_akhir_kontrak" class="form-control" >
+                                </div>
+                            </div>
+                            <div class="form-group">
                                 <label class="control-label col-sm-4">Tanggal Lahir</label>
                                 <div class="col-sm-4">
                                     <input type="date" name="tanggal_lahir" class="form-control" >
