@@ -253,10 +253,10 @@ if (isset($_POST['action_edit']) && $_POST['action_edit'] == 'edit') {
         } elseif (empty($edit_mobil) || empty($edit_tgl_mulai) || empty($edit_tgl_selesai) || empty($edit_jam_mulai) || empty($edit_jam_selesai) || empty($edit_keperluan) || empty($edit_tujuan)) {
             $message = "Semua kolom input edit wajib diisi!";
             $message_type = "danger";
-        } elseif ($edit_tgl_mulai < $min_booking_date) {
+        } elseif (!$is_approver && $edit_tgl_mulai !== $bd['tgl_mulai'] && $edit_tgl_mulai < $min_booking_date) {
             $message = "Tanggal mulai tidak boleh tanggal yang sudah lewat.";
             $message_type = "danger";
-        } elseif ($edit_tgl_mulai > $max_booking_date) {
+        } elseif (!$is_approver && $edit_tgl_mulai !== $bd['tgl_mulai'] && $edit_tgl_mulai > $max_booking_date) {
             $message = "Pengajuan peminjaman mobil hanya bisa maksimal 30 hari dari hari ini.";
             $message_type = "danger";
         } elseif ($edit_tgl_mulai > $edit_tgl_selesai) {
@@ -264,6 +264,9 @@ if (isset($_POST['action_edit']) && $_POST['action_edit'] == 'edit') {
             $message_type = "danger";
         } elseif ($edit_tgl_mulai == $edit_tgl_selesai && $edit_jam_mulai >= $edit_jam_selesai) {
             $message = "Jam mulai harus sebelum jam selesai pada hari yang sama!";
+            $message_type = "danger";
+        } elseif (!empty($bd['km_akhir']) && $edit_km_awal !== "NULL" && $edit_km_awal > $bd['km_akhir']) {
+            $message = "Kilometer awal tidak boleh lebih besar dari kilometer akhir yang sudah dilaporkan (" . number_format($bd['km_akhir'], 0, ',', '.') . " KM).";
             $message_type = "danger";
         } else {
             // Check overlap
@@ -1917,13 +1920,13 @@ $pagedesc = "Peminjaman Mobil";
                         <div class="col-xs-6" style="padding-right: 8px;">
                             <div class="ios-form-group">
                                 <label class="ios-form-label">Tanggal Mulai <span class="text-danger">*</span></label>
-                                <input type="date" class="ios-input" name="tgl_mulai" id="edit_tgl_mulai" min="<?php echo $min_booking_date; ?>" max="<?php echo $max_booking_date; ?>" required>
+                                <input type="date" class="ios-input" name="tgl_mulai" id="edit_tgl_mulai" required>
                             </div>
                         </div>
                         <div class="col-xs-6" style="padding-left: 8px;">
                             <div class="ios-form-group">
                                 <label class="ios-form-label">Tanggal Selesai <span class="text-danger">*</span></label>
-                                <input type="date" class="ios-input" name="tgl_selesai" id="edit_tgl_selesai" min="<?php echo $min_booking_date; ?>" required>
+                                <input type="date" class="ios-input" name="tgl_selesai" id="edit_tgl_selesai" required>
                             </div>
                         </div>
                     </div>
@@ -2297,7 +2300,7 @@ function setSelesaiFuelBar(val) {
 
 function setEditFuelBar(val) {
     val = parseInt(val) || 0;
-    $('#edit_bensin_awal').val(val);
+    $('#edit_bensin_awal').val(val > 0 ? val : '');
     let colorClass = 'active-high';
     if (val <= 2) {
         colorClass = 'active-low';
