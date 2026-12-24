@@ -258,6 +258,7 @@ function old($key) {
         .section-card { background: #fff; border: 1px solid #dce3ec; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
         .section-title { font-size: 16px; font-weight: 700; color: #162d4c; border-bottom: 2px solid #e9eff6; padding-bottom: 8px; margin-top: 0; margin-bottom: 18px; }
         .req { color: #d9534f; font-weight: bold; }
+        input[type="file"].form-control { height: auto; padding: 7px 10px; }
         @media (max-width: 767px) {
             body { padding-bottom: 24px; }
             .top-bar { padding: 12px 0; margin-bottom: 14px; }
