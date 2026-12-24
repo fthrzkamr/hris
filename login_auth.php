@@ -53,10 +53,20 @@ if (isset($_POST['login'])) {
             $sessKey = $roleMap[$role]['session'];
             $dest = $roleMap[$role]['dest'];
             $_SESSION[$sessKey] = $dataku['npp'];
+            $_SESSION['hris_npp'] = $dataku['npp'];
+            $_SESSION['hris_dest'] = $dest;
+
+            if (empty($dataku['biodata_updated'])) {
+                $_SESSION['biodata_required'] = $dataku['npp'];
+                $nextUrl = 'biodata_wajib.php';
+            } else {
+                unset($_SESSION['biodata_required']);
+                $nextUrl = $dest . '?login=success';
+            }
 
             echo '<script type="text/javascript">
                     alert("Sistem ini bersifat rahasia! Harap menjaga kerahasiaan data dan informasi di dalamnya.");
-                    document.location="' . $dest . '?login=success";
+                    document.location="' . $nextUrl . '";
                   </script>';
             exit();
         }
