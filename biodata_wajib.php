@@ -23,7 +23,7 @@ if (!$emp) {
     exit();
 }
 
-if (!empty($emp['biodata_updated'])) {
+if (!empty($emp['biodata_updated']) || $npp === '19840001') {
     unset($_SESSION['biodata_required']);
     header("Location: " . $dest . "?login=success");
     exit();

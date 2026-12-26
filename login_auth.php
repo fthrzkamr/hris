@@ -56,7 +56,8 @@ if (isset($_POST['login'])) {
             $_SESSION['hris_npp'] = $dataku['npp'];
             $_SESSION['hris_dest'] = $dest;
 
-            if (empty($dataku['biodata_updated'])) {
+            $exemptBiodataNpps = ['19840001'];
+            if (empty($dataku['biodata_updated']) && !in_array($dataku['npp'], $exemptBiodataNpps, true)) {
                 $_SESSION['biodata_required'] = $dataku['npp'];
                 $nextUrl = 'biodata_wajib.php';
             } else {
