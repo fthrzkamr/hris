@@ -1,6 +1,7 @@
 <?php
 	include("sess_check.php");
 	ensureEmployeeContractColumns($conn);
+	include_once(__DIR__ . "/../dist/config/biodata_status_helper.php");
 
 	header("Content-Type: application/force-download");
 	header("Cache-Control: no-cache, must-revalidate");
@@ -167,7 +168,8 @@
 					echo '<td>'. htmlspecialchars($data['ukuran_kemeja'] ?? '-') .'</td>';
 					echo '<td>'. htmlspecialchars($data['ukuran_sepatu'] ?? '-') .'</td>';
 					echo '<td>'. (isset($data['jumlah_anak']) && $data['jumlah_anak'] !== null ? (int)$data['jumlah_anak'] : '-') .'</td>';
-					echo '<td>'. (!empty($data['biodata_updated']) ? 'Sudah Mengisi' : 'Belum Mengisi') .'</td>';
+					$bioStatus = get_biodata_status_info($data);
+					echo '<td>'. $bioStatus['label'] .'</td>';
 					echo '<td>'. htmlspecialchars($data['biodata_updated_at'] ?? '-') .'</td>';
 					echo '</tr>';
 					$i++;

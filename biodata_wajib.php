@@ -2,6 +2,7 @@
 session_start();
 include("dist/config/koneksi.php");
 include("dist/config/biodata_upload_helper.php");
+include_once("dist/config/biodata_status_helper.php");
 
 $npp = $_SESSION['hris_npp'] ?? ($_SESSION['biodata_required'] ?? '');
 $dest = $_SESSION['hris_dest'] ?? 'login.php';
@@ -11,7 +12,7 @@ if (empty($npp)) {
     exit();
 }
 
-$stmt_emp = mysqli_prepare($conn, "SELECT npp, nama_bagian, jabatan, cabang, biodata_updated FROM employee WHERE npp = ? LIMIT 1");
+$stmt_emp = mysqli_prepare($conn, "SELECT npp, nama_bagian, jabatan, cabang, ukuran_kemeja, ukuran_sepatu, biodata_updated, biodata_updated_at FROM employee WHERE npp = ? LIMIT 1");
 mysqli_stmt_bind_param($stmt_emp, "s", $npp);
 mysqli_stmt_execute($stmt_emp);
 $res_emp = mysqli_stmt_get_result($stmt_emp);
@@ -23,7 +24,8 @@ if (!$emp) {
     exit();
 }
 
-if (!empty($emp['biodata_updated']) || $npp === '19840001') {
+$bioCheck = get_biodata_status_info($emp);
+if ($bioCheck['filled']) {
     unset($_SESSION['biodata_required']);
     header("Location: " . $dest . "?login=success");
     exit();
@@ -129,6 +131,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === '') {
         $foto_ktp = $upKtp['filename'];
         $foto_kk = $upKk['filename'];
+
+        // Jaga batas panjang kolom varchar tabel employee agar tidak gagal di MySQL strict mode
+        $cut = function($val, $len) {
+            return function_exists('mb_substr') ? mb_substr((string)$val, 0, $len, 'UTF-8') : substr((string)$val, 0, $len);
+        };
+        $nama_emp = $cut($nama_emp, 100);
+        $jk_emp = $cut($jk_emp, 20);
+        $kota_lahir = $cut($kota_lahir, 50);
+        $agama = $cut($agama, 15);
+        $gol_darah = $cut($gol_darah, 5);
+        $ukuran_kemeja = $cut($ukuran_kemeja, 15);
+        $ukuran_sepatu = $cut($ukuran_sepatu, 10);
+        $nomor_ktp = $cut($nomor_ktp, 50);
+        $nomor_kk = $cut($nomor_kk, 50);
+        $nomor_npwp = $cut($nomor_npwp, 50);
+        $telp_emp = $cut($telp_emp, 20);
+        $status_tinggal = $cut($status_tinggal, 30);
+        $pendidikan_terakhir = $cut($pendidikan_terakhir, 25);
+        $nama_institusi = $cut($nama_institusi, 25);
+        $jurusan = $cut($jurusan, 50);
+        $nama_bank = $cut($nama_bank, 30);
+        $norek_mandiri = $cut($norek_mandiri, 30);
+        $nama_pasangan = $cut($nama_pasangan, 30);
+        $pekerjaan = $cut($pekerjaan, 40);
+        $nomor_tlp = $cut($nomor_tlp, 15);
+        $emrg1_rel = $cut($emrg1_rel, 30);
+        $emrg1_name = $cut($emrg1_name, 100);
+        $emrg1_phone = $cut($emrg1_phone, 25);
+        $nomor_emrg_pr = $cut($nomor_emrg_pr, 20);
+        $emrg2_rel = $cut($emrg2_rel, 30);
+        $emrg2_name = $cut($emrg2_name, 100);
+        $emrg2_phone = $cut($emrg2_phone, 25);
+        $nomor_emrg_kd = $cut($nomor_emrg_kd, 20);
 
         $sql_upd = "UPDATE employee SET
             nama_emp = ?,

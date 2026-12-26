@@ -4,6 +4,7 @@
 <?php
 include("sess_check.php");
 include("dist/function/format_tanggal.php");
+include_once(__DIR__ . "/../dist/config/biodata_status_helper.php");
 if($_GET) {
 	$kode = $_GET['code'];
 	$sql = "SELECT A.*, B.nama_bagian FROM employee AS A 
@@ -190,7 +191,7 @@ else {
 	<tr>
 		<td width="20%"><b>Update Biodata</b></td>
 		<td width="2%"><b>:</b></td>
-		<td width="78%"><?php echo !empty($result['biodata_updated']) ? '<span class="label label-success">Sudah Update</span> ' . htmlspecialchars($result['biodata_updated_at'] ?? '') : '<span class="label label-warning">Belum Update</span>';?></td>
+		<td width="78%"><?php $bioInfo = get_biodata_status_info($result); echo '<span class="label label-' . $bioInfo['badge'] . '">' . $bioInfo['label'] . '</span> ' . htmlspecialchars($result['biodata_updated_at'] ?? '');?></td>
 	</tr>
 	<tr>
 		<td colspan="3">&nbsp;</td>
