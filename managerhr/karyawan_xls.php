@@ -34,7 +34,7 @@ $i = 1;
 while ($data = mysqli_fetch_array($ress)) {
     echo "<tr>";
     echo "<td>{$i}</td>";
-    echo "<td>{$data['npp']}</td>";
+    echo "<td style=\"mso-number-format:'\@';\">{$data['npp']}</td>";
     echo "<td>{$data['nama_emp']}</td>";
     echo "<td>{$data['aktif']}</td>";
     echo "<td>{$data['status_rem']}</td>";

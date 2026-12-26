@@ -169,10 +169,10 @@ $sql = "SELECT
 						while($data = mysqli_fetch_array($query)) {
 							echo '<tr>';
 							echo '<td class="text-center">'. $i .'</td>';
-							echo '<td>'. $data['npp'] .'</td>';
-							echo '<td>'. $data['nama_emp'] .'</td>';
-							echo '<td>'. $data['jk_emp'] .'</td>';
-							echo '<td>'. $data['telp_emp'] .'</td>';
+							echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['npp'] ?? '') .'</td>';
+							echo '<td>'. htmlspecialchars($data['nama_emp'] ?? '') .'</td>';
+							echo '<td>'. htmlspecialchars($data['jk_emp'] ?? '') .'</td>';
+							echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['telp_emp'] ?? '') .'</td>';
 							echo '<td>'. $data['alamat'] .'</td>';
 							echo '<td>'. $data['alamat_tinggal_sekarang'] .'</td>';
 							echo '<td>'. $data['kota_lahir'] .'</td>';
@@ -180,12 +180,12 @@ $sql = "SELECT
 							echo '<td>'. $data['pendidikan_terakhir'] .'</td>';
 							echo '<td>'. $data['nama_institusi'] .'</td>';
 							echo '<td>'. $data['jurusan'] .'</td>';
-							echo '<td>'. $data['nomor_ktp'] .'</td>';
-							echo '<td>'. $data['nomor_kk'] .'</td>';
+							echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['nomor_ktp'] ?? '') .'</td>';
+							echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['nomor_kk'] ?? '') .'</td>';
 							echo '<td>'. $data['gol_darah'] .'</td>';
 							echo '<td>'. $data['status_kawin'] .'</td>';
 							echo '<td>'. $data['nama_pasangan'] .'</td>';
-							echo '<td>'. $data['nomor_tlp'] .'</td>';
+							echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['nomor_tlp'] ?? '') .'</td>';
 														echo '<td>'. $data['pekerjaan'] .'</td>';
 							echo '<td>'. $data['agama'] .'</td>';
 $emrg1PhoneOut = !empty($data['emrg1_phone']) ? $data['emrg1_phone'] : ($data['nomor_emrg_pr'] ?? '');
@@ -202,11 +202,11 @@ echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($emrg2PhoneOut ?:
 							echo '<td>'. $data['status_ptkp'] .'</td>';
 							echo '<td>'. $data['status_karyawan'] .'</td>';
 							echo '<td>'. $data['cabang'] .'</td>';
-						   echo '<td>'. $data['norek_mandiri'] .'</td>';
+						   echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['norek_mandiri'] ?? '') .'</td>';
 						   echo '<td>'. $data['nama_bank'] .'</td>';
 						   echo '<td>'. $data['jml_cuti'] .'</td>';
-						   echo '<td>'. $data['nomor_npwp'] .'</td>';
-						   echo '<td>'. $data['nomor_bpjs_ktr'] .'</td>';
+						   echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['nomor_npwp'] ?? '') .'</td>';
+						   echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($data['nomor_bpjs_ktr'] ?? '') .'</td>';
 						   echo '<td>'. $data['bpjs_kesehatan'] .'</td>';
 							echo '<td>'. formatContractDate($data['tanggal_masuk_karyawan'] ?? '') .'</td>';
 							echo '<td>'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
