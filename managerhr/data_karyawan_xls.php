@@ -46,6 +46,12 @@
 			A.bpjs_kesehatan,
 			A.nomor_emrg_pr,
 			A.nomor_emrg_kd,
+			A.emrg1_name,
+			A.emrg1_rel,
+			A.emrg1_phone,
+			A.emrg2_name,
+			A.emrg2_rel,
+			A.emrg2_phone,
 			A.gol_darah,
 			A.status_kawin,
 			A.nomor_kk,
@@ -99,7 +105,11 @@
 				<th>Nomor Telepon Pasangan</th>
 				<th>Pekerjaan</th>
 				<th>Agama</th>
+				<th>Nama Kontak Emergensi 1</th>
+				<th>Hubungan Emergensi 1</th>
 				<th>Nomor Emergensi 1</th>
+				<th>Nama Kontak Emergensi 2</th>
+				<th>Hubungan Emergensi 2</th>
 				<th>Nomor Emergensi 2</th>
 				<th>Bagian</th>
 				<th>Nama Koordinator</th>
@@ -148,8 +158,14 @@
 					echo '<td>'. htmlspecialchars($data['nomor_tlp'] ?? '') .'</td>';
 					echo '<td>'. htmlspecialchars($data['pekerjaan'] ?? '') .'</td>';
 					echo '<td>'. htmlspecialchars($data['agama'] ?? '') .'</td>';
-					echo '<td>'. htmlspecialchars($data['nomor_emrg_pr'] ?? '') .'</td>';
-					echo '<td>'. htmlspecialchars($data['nomor_emrg_kd'] ?? '') .'</td>';
+					$emrg1PhoneOut = !empty($data['emrg1_phone']) ? $data['emrg1_phone'] : ($data['nomor_emrg_pr'] ?? '');
+					$emrg2PhoneOut = !empty($data['emrg2_phone']) ? $data['emrg2_phone'] : ($data['nomor_emrg_kd'] ?? '');
+					echo '<td>'. htmlspecialchars($data['emrg1_name'] ?? '-') .'</td>';
+					echo '<td>'. htmlspecialchars($data['emrg1_rel'] ?? '-') .'</td>';
+					echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($emrg1PhoneOut ?: '-') .'</td>';
+					echo '<td>'. htmlspecialchars($data['emrg2_name'] ?? '-') .'</td>';
+					echo '<td>'. htmlspecialchars($data['emrg2_rel'] ?? '-') .'</td>';
+					echo '<td style="mso-number-format:\'@\';">'. htmlspecialchars($emrg2PhoneOut ?: '-') .'</td>';
 					echo '<td>'. htmlspecialchars($data['nama_bagian'] ?? '') .'</td>';
 					echo '<td>'. htmlspecialchars($data['nama_koordinator'] ?? '') .'</td>';
 					echo '<td>'. htmlspecialchars($data['nama_manager'] ?? '') .'</td>';

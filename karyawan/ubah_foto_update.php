@@ -25,7 +25,7 @@ $nomor_tlp = trim($_POST['nomor_tlp'] ?? '');
 $jumlah_anak = max(0, (int)($_POST['jumlah_anak'] ?? 0));
 $emrg1_name = trim($_POST['emrg1_name'] ?? '');
 $emrg1_phone = trim($_POST['emrg1_phone'] ?? '');
-$nomor_emrg_pr = !empty($emrg1_name) ? ($emrg1_name . '|' . $emrg1_phone) : $emrg1_phone;
+$nomor_emrg_pr = $emrg1_phone;
 
 $upKtp = upload_biodata_doc('foto_ktp', 'ktp', $npp, false);
 if (!$upKtp['ok']) {

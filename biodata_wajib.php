@@ -74,8 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $emrg2_name = trim($_POST['emrg2_name'] ?? '');
     $emrg2_phone = trim($_POST['emrg2_phone'] ?? '');
 
-    $nomor_emrg_pr = !empty($emrg1_name) ? ($emrg1_name . '|' . $emrg1_phone) : $emrg1_phone;
-    $nomor_emrg_kd = !empty($emrg2_name) ? ($emrg2_name . '|' . $emrg2_phone) : $emrg2_phone;
+    $nomor_emrg_pr = $emrg1_phone;
+    $nomor_emrg_kd = $emrg2_phone;
 
     $required = [
         'Nama Lengkap' => $nama_emp,
