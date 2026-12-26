@@ -22,6 +22,10 @@ echo "<tr>
         <th>Limit Kesehatan</th>
         <th>Plafond Kacamata</th>
         <th>Limit Kacamata</th>
+        <th>Status Biodata</th>
+        <th>Tanggal Update Biodata</th>
+        <th>Ukuran Kemeja</th>
+        <th>Ukuran Sepatu</th>
       </tr>";
 
 // Cetak data karyawan
@@ -37,6 +41,10 @@ while ($data = mysqli_fetch_array($ress)) {
     echo "<td>" . number_format($data['kesehatan'], 0, ".", ".") . "</td>";
     echo "<td>" . number_format($data['plafond_kacamata'], 0, ".", ".") . "</td>";
     echo "<td>" . number_format($data['kacamata'], 0, ".", ".") . "</td>";
+    echo "<td>" . (!empty($data['biodata_updated']) ? 'Sudah Mengisi' : 'Belum Mengisi') . "</td>";
+    echo "<td>" . htmlspecialchars($data['biodata_updated_at'] ?? '-') . "</td>";
+    echo "<td>" . htmlspecialchars($data['ukuran_kemeja'] ?? '-') . "</td>";
+    echo "<td>" . htmlspecialchars($data['ukuran_sepatu'] ?? '-') . "</td>";
     echo "</tr>";
     $i++;
 }

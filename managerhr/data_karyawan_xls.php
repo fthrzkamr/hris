@@ -51,6 +51,11 @@
 			A.nama_bank,
 			A.cabang,
 			A.nomor_bpjs_ktr,
+			A.ukuran_kemeja,
+			A.ukuran_sepatu,
+			A.jumlah_anak,
+			A.biodata_updated,
+			A.biodata_updated_at,
 			C.nama_koordinator,
 			D.nama_manager
 		FROM employee AS A 
@@ -110,6 +115,11 @@
 				<th>Tanggal Masuk Karyawan</th>
 				<th>Tanggal Mulai Kontrak</th>
 				<th>Tanggal Akhir Kontrak</th>
+				<th>Ukuran Kemeja</th>
+				<th>Ukuran Sepatu</th>
+				<th>Jumlah Anak</th>
+				<th>Status Biodata</th>
+				<th>Tanggal Update Biodata</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -154,6 +164,11 @@
 					echo '<td>'. formatContractDate($data['tanggal_masuk_karyawan'] ?? '') .'</td>';
 					echo '<td>'. formatContractDate($data['tanggal_mulai_kontrak'] ?? '') .'</td>';
 					echo '<td>'. formatContractDate($data['tanggal_akhir_kontrak'] ?? '') .'</td>';
+					echo '<td>'. htmlspecialchars($data['ukuran_kemeja'] ?? '-') .'</td>';
+					echo '<td>'. htmlspecialchars($data['ukuran_sepatu'] ?? '-') .'</td>';
+					echo '<td>'. (isset($data['jumlah_anak']) && $data['jumlah_anak'] !== null ? (int)$data['jumlah_anak'] : '-') .'</td>';
+					echo '<td>'. (!empty($data['biodata_updated']) ? 'Sudah Mengisi' : 'Belum Mengisi') .'</td>';
+					echo '<td>'. htmlspecialchars($data['biodata_updated_at'] ?? '-') .'</td>';
 					echo '</tr>';
 					$i++;
 				}
