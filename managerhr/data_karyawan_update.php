@@ -45,6 +45,11 @@ if (isset($_POST['perbarui'])) {
     $gol_darah					= $_POST['gol_darah'];
     $nomor_kk 					= $_POST['nomor_kk'];
     $status_karyawan 			= $_POST['status_karyawan'];
+    $ukuran_kemeja				= mysqli_real_escape_string($conn, trim($_POST['ukuran_kemeja'] ?? ''));
+    $ukuran_sepatu				= mysqli_real_escape_string($conn, trim($_POST['ukuran_sepatu'] ?? ''));
+    $jumlah_anak_sql			= (isset($_POST['jumlah_anak']) && $_POST['jumlah_anak'] !== '') ? (string)max(0, (int)$_POST['jumlah_anak']) : "NULL";
+    $biodata_updated			= !empty($_POST['biodata_updated']) ? 1 : 0;
+    $biodata_updated_at_sql		= $biodata_updated ? "COALESCE(biodata_updated_at, NOW())" : "NULL";
 
     // Jika NPP baru dikosongkan, gunakan NPP lama (tidak ada perubahan NPP)
     if (empty($npp)) {
@@ -124,7 +129,12 @@ if (isset($_POST['perbarui'])) {
         nomor_emrg_kd='$nomor_emrg_kd', 
         gol_darah='$gol_darah', 
         nomor_kk='$nomor_kk', 
-        status_karyawan='$status_karyawan' $password_sql $foto_sql 
+        status_karyawan='$status_karyawan',
+        ukuran_kemeja='$ukuran_kemeja',
+        ukuran_sepatu='$ukuran_sepatu',
+        jumlah_anak=$jumlah_anak_sql,
+        biodata_updated=$biodata_updated,
+        biodata_updated_at=$biodata_updated_at_sql $password_sql $foto_sql 
         WHERE npp='$npplama'";
     
     $ress = mysqli_query($conn, $sql);

@@ -409,6 +409,43 @@ $(document).ready(function() {
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Ukuran Kemeja / Sepatu</label>
+                                        <div class="col-sm-2">
+                                            <select name="ukuran_kemeja" class="form-control">
+                                                <option value="">-- Kemeja --</option>
+                                                <?php foreach (['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', '4XL'] as $sz) { ?>
+                                                    <option value="<?php echo $sz; ?>" <?php echo (($data['ukuran_kemeja'] ?? '') === $sz) ? 'selected' : ''; ?>><?php echo $sz; ?></option>
+                                                <?php } ?>
+                                            </select>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <select name="ukuran_sepatu" class="form-control">
+                                                <option value="">-- Sepatu --</option>
+                                                <?php for ($sh = 35; $sh <= 46; $sh++) { ?>
+                                                    <option value="<?php echo $sh; ?>" <?php echo ((string)($data['ukuran_sepatu'] ?? '') === (string)$sh) ? 'selected' : ''; ?>><?php echo $sh; ?></option>
+                                                <?php } ?>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Jumlah Anak</label>
+                                        <div class="col-sm-4">
+                                            <input type="number" name="jumlah_anak" min="0" value="<?php echo htmlspecialchars($data['jumlah_anak'] ?? ''); ?>" class="form-control" placeholder="Jumlah Anak">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Status Update Biodata</label>
+                                        <div class="col-sm-4">
+                                            <select name="biodata_updated" class="form-control">
+                                                <option value="0" <?php echo empty($data['biodata_updated']) ? 'selected' : ''; ?>>Belum Mengisi (Wajib Isi Setelah Login)</option>
+                                                <option value="1" <?php echo !empty($data['biodata_updated']) ? 'selected' : ''; ?>>Sudah Mengisi</option>
+                                            </select>
+                                            <?php if (!empty($data['biodata_updated_at'])) { ?>
+                                                <small class="text-muted">Terakhir update: <?php echo htmlspecialchars($data['biodata_updated_at']); ?></small>
+                                            <?php } ?>
+                                        </div>
+                                    </div>
 									<div class="form-group">
 										<label class="control-label col-sm-4">Foto (Abaikan Jika Tidak Diubah)</label>
 										<div class="col-sm-4">
